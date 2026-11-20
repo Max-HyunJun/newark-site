@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New Ark | Simple mobile apps for everyday life</title>
+<meta name="description" content="New Ark is a software company based in Seoul. We make becom, a habit tracker with live daily rankings, and 하루한줄 (Haru Hanjul), a daily English phrase app for parents.">
+<meta property="og:title" content="New Ark">
+<meta property="og:description" content="Simple mobile apps for everyday life. Makers of becom and 하루한줄 (Haru Hanjul).">
+<meta property="og:type" content="website">
+<style>
+@font-face{font-family:Rajdhani;font-weight:400;font-display:swap;src:url(fonts/rajdhani-latin-400.woff2) format("woff2")}
+@font-face{font-family:Rajdhani;font-weight:600;font-display:swap;src:url(fonts/rajdhani-latin-600.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:400;font-display:swap;src:url(fonts/pretendard-Regular.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:600;font-display:swap;src:url(fonts/pretendard-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-weight:600;font-display:swap;src:url(fonts/playfair-display-latin-600.woff2) format("woff2")}
+:root{--bg:#fdf9f5;--fg:#0c0a08;--mu:#6b645c;--cd:#fff;--ln:#ebe4da}
+@media(prefers-color-scheme:dark){:root{--bg:#0c0a08;--fg:#fdf9f5;--mu:#a39b90;--cd:#161411;--ln:#2a2621}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:72px 20px 40px}
+h1{font:600 clamp(2.4rem,7vw,3.6rem)/1.1 "Playfair Display",Georgia,serif;margin:0 0 16px;letter-spacing:-.01em}
+.lead{font-size:1.15rem;color:var(--mu);max-width:34em;margin:0}
+h2{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin:64px 0 16px}
+.app{display:flex;gap:18px;align-items:flex-start;background:var(--cd);border:1px solid var(--ln);border-radius:20px;padding:22px;margin-bottom:16px}
+.app img{width:72px;height:72px;border-radius:16px;flex:none}
+.app h3{margin:0;font-size:1.5rem;line-height:1.2}
+.app p{margin:8px 0 12px}
+.badge{display:inline-block;font-size:.78rem;font-weight:600;padding:2px 10px;border-radius:99px;margin-bottom:8px}
+.links a{margin-right:16px;font-weight:600;text-decoration:none}
+.links a:hover{text-decoration:underline}
+.becom h3{font-family:Rajdhani,sans-serif;font-weight:600;font-size:1.8rem;letter-spacing:.02em}
+.becom p,.becom .links{font-family:Rajdhani,sans-serif;font-weight:400;font-size:1.1rem}
+.becom .badge{background:#f07c2d22;color:#d9640f}
+.becom a{color:#d9640f}
+.haru{font-family:Pretendard,-apple-system,sans-serif}
+.haru h3{font-weight:600}
+.haru .badge{background:#e8394422;color:#d02b37}
+.haru a{color:#d02b37}
+@media(prefers-color-scheme:dark){.becom a,.becom .badge{color:#f59a55}.haru a,.haru .badge{color:#ff7a82}}
+a.mail{color:inherit}
+footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--ln);font-size:.9rem;color:var(--mu)}
+@media(max-width:480px){.app{flex-direction:column}}
+</style>
+</head>
+<body>
+<main>
+<h1>New Ark</h1>
+<p class="lead">We're a software company in Seoul, building simple mobile apps that fit into everyday life.</p>
+
+<h2>Our apps</h2>
+
+<article class="app becom">
+<img src="assets/becom-icon.png" alt="becom app icon" width="72" height="72">
+<div>
+<span class="badge">Available on Android</span>
+<h3>becom</h3>
+<p>A habit tracker with a live view of who's showing up and a daily ranking to keep you going. Build routines, protect your streak, and see where you stand today. iPhone is coming soon.</p>
+<div class="links"><a href="https://becom-4db26.web.app/">Learn more</a><a href="https://play.google.com/store/apps/details?id=com.newark.becom">Get it on Google Play</a></div>
+</div>
+</article>
+
+<article class="app haru">
+<img src="assets/haru-icon.png" alt="하루한줄 (Haru Hanjul) app icon" width="72" height="72">
+<div>
+<span class="badge">Coming soon to Android</span>
+<h3>하루한줄 <span style="font-weight:400">(Haru Hanjul)</span></h3>
+<p>One short English phrase a day for parents of children ages 2 to 6. Pick up a simple line to use at home, one moment at a time. Launching first in South Korea.</p>
+<div class="links"><a href="https://haruenglish.newarklabs.io/">Learn more</a><a href="https://haruenglish.newarklabs.io/privacy/">Privacy Policy</a></div>
+</div>
+</article>
+
+<h2>Contact</h2>
+<p>Questions, feedback, or press inquiries? Email us at <a class="mail" href="mailto:support@newarklabs.io">support@newarklabs.io</a>.</p>
+
+<footer>© 2026 New Ark. Seoul, South Korea. All rights reserved.</footer>
+</main>
+</body>
+</html>
