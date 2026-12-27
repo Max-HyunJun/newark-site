@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>New Ark | Simple mobile apps for everyday life</title>
-<meta name="description" content="New Ark is a software company based in Seoul. We make becom, a habit tracker with live daily rankings, and 하루한줄 (Haru Hanjul), a daily English phrase app for parents.">
+<meta name="description" content="New Ark is a software company based in Seoul. We make 일용할말씀, a Bible verse app, 하루한줄 (Haru Hanjul), a daily English phrase app for parents, and becom, a habit tracker.">
+<link rel="canonical" href="https://newarklabs.io/">
 <meta property="og:title" content="New Ark">
-<meta property="og:description" content="Simple mobile apps for everyday life. Makers of becom and 하루한줄 (Haru Hanjul).">
+<meta property="og:description" content="Simple mobile apps for everyday life. Makers of 일용할말씀, 하루한줄 (Haru Hanjul) and becom.">
+<meta property="og:url" content="https://newarklabs.io/">
 <meta property="og:type" content="website">
 <style>
 @font-face{font-family:Rajdhani;font-weight:400;font-display:swap;src:url(fonts/rajdhani-latin-400.woff2) format("woff2")}
@@ -27,7 +29,7 @@ h2{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mu
 .app h3{margin:0;font-size:1.5rem;line-height:1.2}
 .app p{margin:8px 0 12px}
 .badge{display:inline-block;font-size:.78rem;font-weight:600;padding:2px 10px;border-radius:99px;margin-bottom:8px}
-.links a{margin-right:16px;font-weight:600;text-decoration:none}
+.links a{display:inline-block;margin-right:16px;font-weight:600;text-decoration:none}
 .links a:hover{text-decoration:underline}
 .becom h3{font-family:Rajdhani,sans-serif;font-weight:600;font-size:1.8rem;letter-spacing:.02em}
 .becom p,.becom .links{font-family:Rajdhani,sans-serif;font-weight:400;font-size:1.1rem}
@@ -38,35 +40,56 @@ h2{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mu
 .haru .badge{background:#e8394422;color:#d02b37}
 .haru a{color:#d02b37}
 @media(prefers-color-scheme:dark){.becom a,.becom .badge{color:#f59a55}.haru a,.haru .badge{color:#ff7a82}}
+.holy h3{font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.holy .badge{background:#7d560022;color:#7d5600}
+.holy a{color:#7d5600}
+@media(prefers-color-scheme:dark){.holy a,.holy .badge{color:#e0b559}}
+.reads{margin-top:10px;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:.95rem;word-break:keep-all}
+.reads a{display:block;padding:3px 0}
+.ko{margin:14px 0 0;color:var(--mu);word-break:keep-all}
 a.mail{color:inherit}
 footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--ln);font-size:.9rem;color:var(--mu)}
 @media(max-width:480px){.app{flex-direction:column}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://newarklabs.io/#org", "name": "New Ark", "alternateName": "뉴아크", "url": "https://newarklabs.io/", "email": "support@newarklabs.io", "description": "A software company in Seoul that makes 일용할말씀, 하루한줄 and becom.", "address": {"@type": "PostalAddress", "addressLocality": "Seoul", "addressCountry": "KR"}}, {"@type": "WebSite", "name": "New Ark", "url": "https://newarklabs.io/", "publisher": {"@id": "https://newarklabs.io/#org"}}]}</script>
 </head>
 <body>
 <main>
 <h1>New Ark</h1>
 <p class="lead">We're a software company in Seoul, building simple mobile apps that fit into everyday life.</p>
+<p class="ko" lang="ko">뉴아크(New Ark)는 서울에 있는 소프트웨어 회사입니다. 성경 말씀 앱 일용할말씀, 육아영어 앱 하루한줄, 습관 기록 앱 becom을 만듭니다.</p>
 
 <h2>Our apps</h2>
 
-<article class="app becom">
-<img src="assets/becom-icon.png" alt="becom app icon" width="72" height="72">
+<article class="app holy">
+<img src="assets/holy-icon.png" alt="일용할말씀 app icon" width="72" height="72">
 <div>
-<span class="badge">Available on Android</span>
-<h3>becom</h3>
-<p>A habit tracker with a live view of who's showing up and a daily ranking to keep you going. Build routines, protect your streak, and see where you stand today. iPhone is coming soon.</p>
-<div class="links"><a href="https://becom-4db26.web.app/">Learn more</a><a href="https://play.google.com/store/apps/details?id=com.newark.becom">Get it on Google Play</a></div>
+<span class="badge">On iPhone and Android</span>
+<h3 lang="ko">일용할말씀</h3>
+<p>A Korean Bible app that shows one verse at a time. Swipe through verses chosen for comfort, strength, gratitude and peace, and open the surrounding verses whenever you want more context.</p>
+<div class="links"><a href="/holy/">Learn more</a><a href="https://apps.apple.com/kr/app/id6839673506">App Store</a><a href="https://play.google.com/store/apps/details?id=app.newark.holy">Google Play</a></div>
+<div class="reads" lang="ko"><!-- articles:holy --><a href="/holy/bible-verses-for-anxiety/">불안할 때 읽는 성경 말씀 7구절</a><a href="/holy/bible-verses-for-sleep/">잠 못 드는 밤에 읽는 성경 말씀 7구절</a><a href="/holy/bible-verses-when-tired/">지치고 힘들 때 읽는 성경 말씀 7구절</a><!-- /articles --></div>
 </div>
 </article>
 
 <article class="app haru">
 <img src="assets/haru-icon.png" alt="하루한줄 (Haru Hanjul) app icon" width="72" height="72">
 <div>
-<span class="badge">Coming soon to Android</span>
+<span class="badge">On iPhone and Android</span>
 <h3>하루한줄 <span style="font-weight:400">(Haru Hanjul)</span></h3>
-<p>One short English phrase a day for parents of children ages 2 to 6. Pick up a simple line to use at home, one moment at a time. Launching first in South Korea.</p>
-<div class="links"><a href="https://haruenglish.newarklabs.io/">Learn more</a><a href="https://haruenglish.newarklabs.io/privacy/">Privacy Policy</a></div>
+<p>One short English phrase a day for parents of children ages 2 to 6. Pick up a simple line to use at home, one moment at a time. Available in South Korea.</p>
+<div class="links"><a href="/haru/">Learn more</a><a href="https://apps.apple.com/kr/app/id6839658257">App Store</a><a href="https://play.google.com/store/apps/details?id=com.newark.haruenglish">Google Play</a></div>
+<div class="reads" lang="ko"><!-- articles:haru --><a href="/haru/daily-routine-english/">아침부터 잠자리까지, 하루 일과 육아영어 10문장</a><a href="/haru/english-for-feelings/">아이가 울 때, 속상할 때 쓰는 영어 표현 5가지</a><a href="/haru/english-for-praise/">아이를 칭찬할 때 쓰는 영어 표현 5가지</a><!-- /articles --></div>
+</div>
+</article>
+
+<article class="app becom">
+<img src="assets/becom-icon.png" alt="becom app icon" width="72" height="72">
+<div>
+<span class="badge">On iPhone and Android</span>
+<h3>becom</h3>
+<p>A habit tracker that shows who else is showing up, with a daily Top 10 to keep you going. Build routines, protect your streak, and see where you stand today.</p>
+<div class="links"><a href="/becom/">Learn more</a><a href="https://apps.apple.com/us/app/id6844493438">App Store</a><a href="https://play.google.com/store/apps/details?id=com.newark.becom">Google Play</a></div>
 </div>
 </article>
 

@@ -1,0 +1,30 @@
+# New Ark (뉴아크)
+
+> New Ark is a software company in Seoul that makes simple mobile apps: 일용할말씀 (Bible verse app, Korean), 하루한줄 (daily English phrases for parents, Korean) and becom (habit tracker, English).
+
+## 일용할말씀
+일용할말씀은 뉴아크(New Ark)가 만든 성경 말씀 앱입니다. 화면을 넘길 때마다 위로와 힘이 되는 말씀이 한 구절씩 나옵니다. 성경을 어디서부터 읽어야 할지 막막할 때, 짧은 시간에 한 구절씩 읽기 좋습니다.
+
+- [일용할말씀](https://newarklabs.io/holy/): 일용할말씀은 위로, 힘, 감사, 평안을 주제로 고른 성경 구절을 한 장씩 넘기며 읽는 말씀 앱입니다. 아이폰과 안드로이드에서 쓸 수 있습니다.
+- [App Store](https://apps.apple.com/kr/app/id6839673506)
+- [Google Play](https://play.google.com/store/apps/details?id=app.newark.holy)
+- [불안할 때 읽는 성경 말씀 7구절](https://newarklabs.io/holy/bible-verses-for-anxiety/): 불안하고 걱정이 많을 때 읽기 좋은 성경 구절 7개를 본문과 함께 모았습니다. 이사야 41:10, 빌립보서 4:6, 시편 23:4 등.
+- [잠 못 드는 밤에 읽는 성경 말씀 7구절](https://newarklabs.io/holy/bible-verses-for-sleep/): 잠이 오지 않는 밤, 자기 전에 읽기 좋은 성경 구절 7개를 본문과 함께 모았습니다. 시편 4:8, 시편 42:8, 시편 121:7 등.
+- [지치고 힘들 때 읽는 성경 말씀 7구절](https://newarklabs.io/holy/bible-verses-when-tired/): 몸과 마음이 지쳤을 때 위로와 힘이 되는 성경 구절 7개를 본문과 함께 모았습니다. 마태복음 11:28, 고린도후서 4:16, 시편 46:1 등.
+
+## 하루한줄
+하루한줄은 뉴아크(New Ark)가 만든 육아영어 앱이에요. 아이를 깨울 때, 등원 준비를 할 때, 잠자리에 들기 전처럼 매일 겪는 상황에서 쓸 영어 표현을 하루 한 줄씩 보여 줘요. 만 2~6세 자녀를 둔 부모님을 위해 만들었어요.
+
+- [하루한줄](https://newarklabs.io/haru/): 하루한줄은 만 2~6세 자녀를 둔 부모님이 아이에게 바로 건네는 영어를 매일 한 줄씩 배우는 육아영어 앱이에요. 아이폰과 안드로이드에서 쓸 수 있어요.
+- [App Store](https://apps.apple.com/kr/app/id6839658257)
+- [Google Play](https://play.google.com/store/apps/details?id=com.newark.haruenglish)
+- [아침부터 잠자리까지, 하루 일과 육아영어 10문장](https://newarklabs.io/haru/daily-routine-english/): 아이를 깨울 때, 손 씻을 때, 정리할 때, 외출할 때, 재울 때 쓰는 육아영어 10문장을 하루 순서대로 정리했어요.
+- [아이가 울 때, 속상할 때 쓰는 영어 표현 5가지](https://newarklabs.io/haru/english-for-feelings/): 아이가 울거나 속상해할 때 부모가 바로 건넬 수 있는 영어 표현 5가지를 뜻, 쓰는 상황과 함께 정리했어요.
+- [아이를 칭찬할 때 쓰는 영어 표현 5가지](https://newarklabs.io/haru/english-for-praise/): Good job 말고 아이에게 건넬 수 있는 영어 칭찬 표현 5가지를 뜻, 쓰는 상황과 함께 정리했어요.
+
+## becom
+becom is a habit tracker app by New Ark for iPhone and Android. You write a one-sentence mission, group your habits into daily routines and check them off to build a streak. LIVE shows how many people have opened it recently, and the Top 10 shows where you rank today.
+
+- [becom](https://newarklabs.io/becom/): becom is a habit tracker by New Ark. Write a mission, build daily routines, keep your streak and see where you rank today. On iPhone and Android.
+- [App Store](https://apps.apple.com/us/app/id6844493438)
+- [Google Play](https://play.google.com/store/apps/details?id=com.newark.becom)
