@@ -20,6 +20,7 @@ from urllib.parse import quote
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SITE = "https://newarklabs.io"
+APPLE_PT = ""  # App Store Connect 제공자 토큰(숫자). 공개 링크에 들어가는 값이라 비밀이 아니다
 KRV = "성경전서 개역한글판 © 대한성서공회 1961"
 BOOKS = ("창세기 출애굽기 레위기 민수기 신명기 여호수아 사사기 룻기 사무엘상 사무엘하 열왕기상 열왕기하 역대상 역대하 에스라 "
          "느헤미야 에스더 욥기 시편 잠언 전도서 아가 이사야 예레미야 예레미야애가 에스겔 다니엘 호세아 요엘 아모스 오바댜 요나 미가 "
@@ -30,7 +31,7 @@ BOOKS = ("창세기 출애굽기 레위기 민수기 신명기 여호수아 사�
 BANNED = {
     "all": r"\b(ever|forever|grind|grinding|real[- ]time)\b|no ads\b|광고가 없|광고 없음|100%",
     "holy": r"평생|할인|이벤트|무료|개역한글(?!판 © 대한성서공회 1961)",
-    "haru": r"원어민 검수|키즈|아이랑|우리 아이 영어|for kids|엄마표|하루 한 줄(?!씩)|미국인|캐나다인",
+    "haru": r"다운로드|원어민 검수|키즈|아이랑|우리 아이 영어|for kids|엄마표|하루 한 줄(?!씩)|미국인|캐나다인",
     "becom": r"lifetime|\$\d|free trial|no feed",
 }
 T = {
@@ -110,14 +111,16 @@ a{color:var(--ac);text-underline-offset:3px}
 nav a{color:inherit;text-decoration:none}nav a:hover{text-decoration:underline}
 .top{display:flex;gap:18px;align-items:center;margin:28px 0 20px}
 .top img{width:80px;height:80px;border-radius:18px;flex:none}
-.top p{margin:4px 0 0;color:var(--mu)}
+.top p{margin:4px 0 0;color:var(--mu);text-wrap:balance}
 h1{font-size:clamp(1.7rem,5.4vw,2.3rem);line-height:1.3;margin:0;text-wrap:balance}
 article>h1{margin:28px 0 16px}
 h2{font-size:1.35rem;line-height:1.4;margin:52px 0 16px;text-wrap:balance}
 h3{font-size:1.08rem;margin:0 0 4px}
 .answer{font-size:1.08rem;margin:0 0 24px}
+.intro{margin:32px 0 0}
 .get{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
-.get a{background:var(--ac);color:var(--on);text-decoration:none;font-weight:600;padding:11px 18px;border-radius:12px}
+.get a{background:var(--ac);color:var(--on);border:2px solid var(--ac);text-align:center;text-decoration:none;font-weight:600;padding:11px 18px;border-radius:12px}
+.get.picked a:not(.mine){background:none;color:var(--ac)}
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:32px 0 0}
 .shots img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--ln)}
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px 28px}
@@ -137,19 +140,41 @@ blockquote{margin:12px 0;font:1.22rem/1.8 "AppleMyungjo","Nanum Myeongjo","Noto 
 .src,footer{font-size:.9rem;color:var(--mu)}
 footer{margin-top:64px;padding-block:20px 40px;border-top:1px solid var(--ln)}
 footer a{color:inherit;margin-right:14px}
-@media(max-width:480px){.app{flex-direction:column;align-items:flex-start}.shots{gap:8px}}
+@media(max-width:480px){.app{flex-direction:column;align-items:flex-start}.get a{flex:1 1 100%}
+.top{margin-top:8px}
+.shots{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin:24px -20px 0;padding:0 20px;scroll-padding:0 20px}
+.shots img{flex:0 0 58%;width:58%;scroll-snap-align:start}}
 """
 
 
-def play(url, campaign):
+def play(url, campaign, source="newarklabs", medium="web"):
     """Play Console에서 사이트 유입을 볼 수 있게 표시를 붙인다."""
-    return url + "&referrer=" + quote(f"utm_source=newarklabs&utm_medium=web&utm_campaign={campaign}", safe="")
+    return url + "&referrer=" + quote(f"utm_source={source}&utm_medium={medium}&utm_campaign={campaign}", safe="")
+
+
+def appstore(url, campaign):
+    """App Store Connect 캠페인 링크. 제공자 토큰(pt)은 ASC에서 캠페인 링크를 처음 만들 때 나온다. 비어 있으면 일반 링크로 둔다."""
+    return f"{url}?pt={APPLE_PT}&ct={campaign}&mt=8" if APPLE_PT else url
+
+
+# 방문한 휴대폰에 맞는 스토어 버튼을 앞에 두고 강조한다. 자동 이동은 하지 않는다.
+# 인스타그램에서 왔으면 스토어 주소를 data-ig로 바꿔 설치를 따로 센다. 스크립트가 꺼져 있어도 두 버튼은 그대로 쓸 수 있다.
+PICK_JS = """(function(){
+var u=navigator.userAgent,os=/android/i.test(u)?"android":/iphone|ipad|ipod/i.test(u)||/macintosh/i.test(u)&&navigator.maxTouchPoints>1?"ios":"";
+var ig=/instagram/i.test(u)||/^https?:\\/\\/([a-z0-9-]+\\.)*instagram\\.com(\\/|$)/i.test(document.referrer)||/[?&]utm_source=instagram(&|$)/i.test(location.search);
+document.querySelectorAll(".get").forEach(function(g){
+var m=os&&g.querySelector('[data-os="'+os+'"]');
+if(m){g.classList.add("picked");m.classList.add("mine");g.insertBefore(m,g.firstChild)}
+if(ig)g.querySelectorAll("[data-ig]").forEach(function(a){a.href=a.getAttribute("data-ig")})
+})})()"""
 
 
 def buttons(app, key, campaign):
     t = T[app["lang"]]
-    return (f'<div class="get"><a href="{app["ios"]}">{t["ios"]}</a>'
-            f'<a href="{e(play(app["android"], campaign))}">{t["android"]}</a></div>')
+    links = [("ios", appstore(app["ios"], f"web-{campaign}"), appstore(app["ios"], f"instagram-{key}")),
+             ("android", play(app["android"], campaign), play(app["android"], key, "instagram", "social"))]
+    return '<div class="get">' + "".join(
+        f'<a data-os="{os_}" href="{e(web)}"' + (f' data-ig="{e(ig)}"' if ig != web else "") + f">{t[os_]}</a>" for os_, web, ig in links) + "</div>"
 
 
 def faq_html(items):
@@ -200,6 +225,7 @@ def page(app, key, path, title, desc, body, graph, kind):
 {body}
 </main>
 <footer>{legal}<a href="mailto:support@newarklabs.io">support@newarklabs.io</a><p>© 2026 New Ark</p></footer>
+<script>{PICK_JS}</script>
 </body>
 </html>
 """
@@ -207,10 +233,10 @@ def page(app, key, path, title, desc, body, graph, kind):
 
 def app_page(key, app, arts):
     t, path = T[app["lang"]], f"/{key}/"
-    b = [f'<div class="top"><img src="/assets/{key}-icon.png" alt="{e(app["name"])}" width="80" height="80"><div><h1>{e(app["name"])}</h1><p>{e(app["tagline"])}</p></div></div>',
-         f'<p class="answer">{e(app["answer"])}</p>', buttons(app, key, key)]
+    b = [f'<div class="top"><img src="/assets/{key}-icon.png" alt="{e(app["name"])}" width="80" height="80"><div><h1>{e(app["name"])}</h1><p>{e(app["tagline"])}</p></div></div>', buttons(app, key, key)]
     if app["shots"]:
         b.append('<div class="shots">' + "".join(f'<img src="/assets/{f}" alt="{e(alt)}" width="{image_size(f)[0]}" height="{image_size(f)[1]}">' for f, alt in app["shots"]) + "</div>")
+    b.append(f'<p class="answer intro">{e(app["answer"])}</p>')
     b.append(f'<h2>{t["feat"]}</h2><div class="feat">' + "".join(f"<div><h3>{e(n)}</h3><p>{e(d)}</p></div>" for n, d in app["features"]) + "</div>")
     links = [(a["title"], f"/{key}/{a['slug']}/") for a in arts] + [tuple(x) for x in app.get("links", [])]
     if links:
@@ -312,6 +338,9 @@ def check(krv=None, bundle=None):
             bad.append(f"{rel}: h1이 하나가 아님")
         for j in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
             json.loads(j)
+        for g in re.findall(r'<div class="get">(.*?)</div>', s):
+            if re.findall(r'data-os="(\w+)"', g) != ["ios", "android"] or "utm_source%3Dinstagram" not in g:
+                bad.append(f"{rel}: 스토어 버튼 두 개 또는 인스타 표시가 빠짐")
         for u in re.findall(r'(?:href|src)="(/[^"]*)"', s):
             f = os.path.join(ROOT, u.lstrip("/"))
             if not os.path.isfile(os.path.join(f, "index.html") if u.endswith("/") else f):
