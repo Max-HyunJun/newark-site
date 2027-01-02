@@ -15,9 +15,14 @@ h2{font-size:1.35rem;line-height:1.4;margin:52px 0 16px;text-wrap:balance}
 h3{font-size:1.08rem;margin:0 0 4px}
 .answer{font-size:1.08rem;margin:0 0 24px}
 .intro{margin:32px 0 0}
-.get{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
-.get a{background:var(--ac);color:var(--on);border:2px solid var(--ac);text-align:center;text-decoration:none;font-weight:600;padding:11px 18px;border-radius:12px}
-.get.picked a:not(.mine){background:none;color:var(--ac)}
+.get{--h:clamp(40px,calc((100vw - 52px)/7.61),48px);display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px calc(var(--h)*-.25 - 2px)}
+.get a{display:flex;padding:calc(var(--h)*.25);border:2px solid transparent;border-radius:16px}
+.get img{display:block;height:var(--h);width:auto}
+.get .gp-ko{height:calc(var(--h)*250/192);margin:calc(var(--h)*-29/192) 0}
+.get .gp-en{height:calc(var(--h)*250/168);margin:calc(var(--h)*-41/168)}
+.get.picked{margin-left:0}
+.get.picked a{border-color:var(--ln)}
+.get.picked .mine{border-color:var(--ac)}
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:32px 0 0}
 .shots img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--ln)}
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px 28px}
@@ -32,12 +37,12 @@ blockquote{margin:12px 0;font:1.22rem/1.8 "AppleMyungjo","Nanum Myeongjo","Noto 
 .list{padding:0;margin:0;list-style:none}
 .list li{padding:12px 0;border-top:1px solid var(--ln)}
 .app{display:flex;gap:16px;align-items:center;background:var(--cd);border:1px solid var(--ln);border-radius:18px;padding:20px;margin:48px 0 0}
-.app img{width:64px;height:64px;border-radius:15px;flex:none}
+.app>img{width:64px;height:64px;border-radius:15px;flex:none}
 .app p{margin:0 0 10px}
 .src,footer{font-size:.9rem;color:var(--mu)}
 footer{margin-top:64px;padding-block:20px 40px;border-top:1px solid var(--ln)}
 footer a{color:inherit;margin-right:14px}
-@media(max-width:480px){.app{flex-direction:column;align-items:flex-start}.get a{flex:1 1 100%}
+@media(max-width:480px){.app{flex-direction:column;align-items:flex-start}
 .top{margin-top:8px}
 .shots{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin:24px -20px 0;padding:0 20px;scroll-padding:0 20px}
 .shots img{flex:0 0 58%;width:58%;scroll-snap-align:start}}

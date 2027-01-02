@@ -35,8 +35,8 @@ BANNED = {
     "becom": r"lifetime|\$\d|free trial|no feed",
 }
 T = {
-    "ko": {"home": "뉴아크", "get": "앱 받기", "feat": "이런 기능이 있어요", "faq": "자주 묻는 질문", "more": "함께 읽어 보세요", "upd": "고친 날짜", "ios": "App Store에서 받기", "android": "Google Play에서 받기"},
-    "en": {"home": "New Ark", "get": "Get the app", "feat": "What you can do", "faq": "FAQ", "more": "Read next", "upd": "Updated", "ios": "Get it on the App Store", "android": "Get it on Google Play"},
+    "ko": {"home": "뉴아크", "get": "앱 받기", "feat": "이런 기능이 있어요", "faq": "자주 묻는 질문", "more": "함께 읽어 보세요", "upd": "고친 날짜", "ios": "App Store에서 받기", "android": "Google Play에서 받기", "tm": "Apple과 Apple 로고는 미국과 다른 국가 및 지역에 등록된 Apple Inc.의 상표이며, App Store는 Apple Inc.의 서비스 표시입니다. Google Play 및 Google Play 로고는 Google LLC의 상표입니다."},
+    "en": {"home": "New Ark", "get": "Get the app", "feat": "What you can do", "faq": "FAQ", "more": "Read next", "upd": "Updated", "ios": "Get it on the App Store", "android": "Get it on Google Play", "tm": "Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC."},
 }
 ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "New Ark", "alternateName": "뉴아크", "url": SITE + "/", "email": "support@newarklabs.io"}
 e = html.escape
@@ -118,9 +118,14 @@ h2{font-size:1.35rem;line-height:1.4;margin:52px 0 16px;text-wrap:balance}
 h3{font-size:1.08rem;margin:0 0 4px}
 .answer{font-size:1.08rem;margin:0 0 24px}
 .intro{margin:32px 0 0}
-.get{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
-.get a{background:var(--ac);color:var(--on);border:2px solid var(--ac);text-align:center;text-decoration:none;font-weight:600;padding:11px 18px;border-radius:12px}
-.get.picked a:not(.mine){background:none;color:var(--ac)}
+.get{--h:clamp(40px,calc((100vw - 52px)/7.61),48px);display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px calc(var(--h)*-.25 - 2px)}
+.get a{display:flex;padding:calc(var(--h)*.25);border:2px solid transparent;border-radius:16px}
+.get img{display:block;height:var(--h);width:auto}
+.get .gp-ko{height:calc(var(--h)*250/192);margin:calc(var(--h)*-29/192) 0}
+.get .gp-en{height:calc(var(--h)*250/168);margin:calc(var(--h)*-41/168)}
+.get.picked{margin-left:0}
+.get.picked a{border-color:var(--ln)}
+.get.picked .mine{border-color:var(--ac)}
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:32px 0 0}
 .shots img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--ln)}
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px 28px}
@@ -135,12 +140,12 @@ blockquote{margin:12px 0;font:1.22rem/1.8 "AppleMyungjo","Nanum Myeongjo","Noto 
 .list{padding:0;margin:0;list-style:none}
 .list li{padding:12px 0;border-top:1px solid var(--ln)}
 .app{display:flex;gap:16px;align-items:center;background:var(--cd);border:1px solid var(--ln);border-radius:18px;padding:20px;margin:48px 0 0}
-.app img{width:64px;height:64px;border-radius:15px;flex:none}
+.app>img{width:64px;height:64px;border-radius:15px;flex:none}
 .app p{margin:0 0 10px}
 .src,footer{font-size:.9rem;color:var(--mu)}
 footer{margin-top:64px;padding-block:20px 40px;border-top:1px solid var(--ln)}
 footer a{color:inherit;margin-right:14px}
-@media(max-width:480px){.app{flex-direction:column;align-items:flex-start}.get a{flex:1 1 100%}
+@media(max-width:480px){.app{flex-direction:column;align-items:flex-start}
 .top{margin-top:8px}
 .shots{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin:24px -20px 0;padding:0 20px;scroll-padding:0 20px}
 .shots img{flex:0 0 58%;width:58%;scroll-snap-align:start}}
@@ -157,24 +162,35 @@ def appstore(url, campaign):
     return f"{url}?pt={APPLE_PT}&ct={campaign}&mt=8" if APPLE_PT else url
 
 
-# 방문한 휴대폰에 맞는 스토어 버튼을 앞에 두고 강조한다. 자동 이동은 하지 않는다.
+# 방문한 휴대폰에 맞는 배지를 테두리로 표시한다. 자동 이동은 하지 않는다.
 # 인스타그램에서 왔으면 스토어 주소를 data-ig로 바꿔 설치를 따로 센다. 스크립트가 꺼져 있어도 두 버튼은 그대로 쓸 수 있다.
 PICK_JS = """(function(){
 var u=navigator.userAgent,os=/android/i.test(u)?"android":/iphone|ipad|ipod/i.test(u)||/macintosh/i.test(u)&&navigator.maxTouchPoints>1?"ios":"";
 var ig=/instagram/i.test(u)||/^https?:\\/\\/([a-z0-9-]+\\.)*instagram\\.com(\\/|$)/i.test(document.referrer)||/[?&]utm_source=instagram(&|$)/i.test(location.search);
 document.querySelectorAll(".get").forEach(function(g){
 var m=os&&g.querySelector('[data-os="'+os+'"]');
-if(m){g.classList.add("picked");m.classList.add("mine");g.insertBefore(m,g.firstChild)}
+if(m){g.classList.add("picked");m.classList.add("mine")}
 if(ig)g.querySelectorAll("[data-ig]").forEach(function(a){a.href=a.getAttribute("data-ig")})
 })})()"""
 
 
+# 공식 배지. 각 스토어에서 받은 원본이며 자르거나 색을 바꾸지 않는다. App Store를 먼저 두고,
+# 배지 높이의 1/4은 비워 둔다(Apple 가이드). 그래서 테두리도 그 바깥에 그린다.
+# 받은 곳: toolbox.marketingtools.apple.com(SVG), play.google.com/intl/<언어>/badges(PNG, 둘레에 투명 여백이 있음)
+BADGE = {"ios": ("app-store_{}.svg", {"ko": (130, 40), "en": (120, 40)}), "android": ("google-play_{}.png", {"ko": (646, 250), "en": (646, 250)})}
+
+
+def badge(os_, lang):
+    name, size = BADGE[os_]
+    cls = f' class="gp-{lang}"' if os_ == "android" else ""
+    return f'<img{cls} src="/assets/badges/{name.format(lang)}" alt="{T[lang][os_]}" width="{size[lang][0]}" height="{size[lang][1]}">'
+
+
 def buttons(app, key, campaign):
-    t = T[app["lang"]]
     links = [("ios", appstore(app["ios"], f"web-{campaign}"), appstore(app["ios"], f"instagram-{key}")),
              ("android", play(app["android"], campaign), play(app["android"], key, "instagram", "social"))]
     return '<div class="get">' + "".join(
-        f'<a data-os="{os_}" href="{e(web)}"' + (f' data-ig="{e(ig)}"' if ig != web else "") + f">{t[os_]}</a>" for os_, web, ig in links) + "</div>"
+        f'<a data-os="{os_}" href="{e(web)}"' + (f' data-ig="{e(ig)}"' if ig != web else "") + f">{badge(os_, app['lang'])}</a>" for os_, web, ig in links) + "</div>"
 
 
 def faq_html(items):
@@ -224,7 +240,7 @@ def page(app, key, path, title, desc, body, graph, kind):
 <main>
 {body}
 </main>
-<footer>{legal}<a href="mailto:support@newarklabs.io">support@newarklabs.io</a><p>© 2026 New Ark</p></footer>
+<footer>{legal}<a href="mailto:support@newarklabs.io">support@newarklabs.io</a><p>© 2026 New Ark<br>{T[app["lang"]]["tm"]}</p></footer>
 <script>{PICK_JS}</script>
 </body>
 </html>
@@ -339,8 +355,8 @@ def check(krv=None, bundle=None):
         for j in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
             json.loads(j)
         for g in re.findall(r'<div class="get">(.*?)</div>', s):
-            if re.findall(r'data-os="(\w+)"', g) != ["ios", "android"] or "utm_source%3Dinstagram" not in g:
-                bad.append(f"{rel}: 스토어 버튼 두 개 또는 인스타 표시가 빠짐")
+            if re.findall(r'data-os="(\w+)"', g) != ["ios", "android"] or "utm_source%3Dinstagram" not in g or len(re.findall(r"<img", g)) != 2:
+                bad.append(f"{rel}: 공식 배지 두 개 또는 인스타 표시가 빠짐")
         for u in re.findall(r'(?:href|src)="(/[^"]*)"', s):
             f = os.path.join(ROOT, u.lstrip("/"))
             if not os.path.isfile(os.path.join(f, "index.html") if u.endswith("/") else f):
