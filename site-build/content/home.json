@@ -1,0 +1,34 @@
+{
+  "ko": {
+    "title": "New Ark 뉴아크 | 일상에 쓰는 간단한 모바일 앱",
+    "description": "뉴아크는 서울에 있는 소프트웨어 회사예요. 성경 말씀 앱 일용할말씀, 육아영어 앱 하루한줄, 습관 기록 앱 becom을 만들어요.",
+    "lead": "뉴아크는 서울에 있는 소프트웨어 회사예요. 일상에 잘 맞는 간단한 모바일 앱을 만들어요.",
+    "apps": "만든 앱",
+    "on": "아이폰·안드로이드",
+    "more": "자세히 보기",
+    "contact": "문의",
+    "contact_text": "궁금한 점이나 의견이 있으면 {mail}로 보내 주세요.",
+    "footer": "© 2026 New Ark. 서울, 대한민국.",
+    "cards": {
+      "holy": "성경 구절을 한 장씩 넘기며 읽는 말씀 앱이에요. 위로, 힘, 감사, 평안을 주제로 고른 말씀이 나오고, 앞뒤 문맥도 함께 볼 수 있어요.",
+      "haru": "만 2~6세 아이를 둔 부모님이 아이에게 바로 건네는 영어를 하루 한 줄씩 배우는 앱이에요.",
+      "becom": "함께 해내는 사람들이 보이는 습관 기록 앱이에요. 루틴을 만들어 연속 기록을 쌓고, 오늘의 Top 10에서 순위를 확인해요. 앱 화면은 영어예요."
+    }
+  },
+  "en": {
+    "title": "New Ark | Simple mobile apps for everyday life",
+    "description": "New Ark is a software company based in Seoul. We make 일용할말씀, a Bible verse app, Haru Hanjul, a daily English phrase app for parents, and becom, a habit tracker.",
+    "lead": "We're a software company in Seoul, building simple mobile apps that fit into everyday life.",
+    "apps": "Our apps",
+    "on": "On iPhone and Android",
+    "more": "Learn more",
+    "contact": "Contact",
+    "contact_text": "Questions, feedback, or press inquiries? Email us at {mail}.",
+    "footer": "© 2026 New Ark. Seoul, South Korea. All rights reserved.",
+    "cards": {
+      "holy": "A Bible app that shows one verse at a time, in Korean or English. Swipe through verses chosen for comfort, strength, gratitude and peace, and open the surrounding verses whenever you want more context.",
+      "haru": "One short English phrase a day for Korean-speaking parents of children ages 2 to 6. Pick up a simple line to use at home, one moment at a time. Available in South Korea.",
+      "becom": "A habit tracker that shows who else is showing up, with a daily Top 10 to keep you going. Build routines, protect your streak, and see where you stand today."
+    }
+  }
+}

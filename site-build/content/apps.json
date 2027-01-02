@@ -1,0 +1,484 @@
+{
+  "holy": {
+    "primary": "ko",
+    "accent": "#7d5600",
+    "accent_dark": "#e0b559",
+    "category": "ReferenceApplication",
+    "ios": "https://apps.apple.com/kr/app/id6839673506",
+    "android": "https://play.google.com/store/apps/details?id=app.newark.holy",
+    "ko": {
+      "name": "일용할말씀",
+      "title": "일용할말씀 | 성경 구절을 한 장씩 넘기며 읽는 앱",
+      "description": "일용할말씀은 위로, 힘, 감사, 평안을 주제로 고른 성경 구절을 한 장씩 넘기며 읽는 말씀 앱입니다. 아이폰과 안드로이드에서 쓸 수 있습니다.",
+      "tagline": "성경 구절을 한 장씩 넘기며 읽는 말씀 앱",
+      "answer": "일용할말씀은 뉴아크(New Ark)가 만든 성경 말씀 앱입니다. 화면을 넘길 때마다 위로와 힘이 되는 말씀이 한 구절씩 나옵니다. 성경을 어디서부터 읽어야 할지 막막할 때, 짧은 시간에 한 구절씩 읽기 좋습니다.",
+      "features": [
+        [
+          "한 장씩 읽는 말씀",
+          "위로, 고난 극복, 힘, 감사, 구원, 평안을 주제로 고른 말씀이 한 장씩 나옵니다. 정해진 시간이 지나면 다음 말씀으로 넘어가고, 화면을 누르면 멈춥니다."
+        ],
+        [
+          "앞뒤 문맥 보기",
+          "「문맥 보기」를 누르면 그 말씀의 앞뒤 세 절을 함께 읽을 수 있습니다."
+        ],
+        [
+          "오늘의 말씀 알림",
+          "하루 한 번 「오늘의 말씀」을 알림으로 받을 수 있습니다. 알림 시각은 설정에서 바꿀 수 있습니다."
+        ],
+        [
+          "글씨 크기",
+          "「가가」 버튼을 누르면 글씨 크기를 네 단계 중에서 고를 수 있습니다."
+        ],
+        [
+          "이미지로 나누기",
+          "마음에 닿은 말씀을 이미지로 만들어 가족과 친구에게 보낼 수 있습니다."
+        ],
+        [
+          "저장",
+          "로그인하면 좋아요한 말씀과 저장한 말씀을 다른 기기에서도 다시 볼 수 있습니다."
+        ]
+      ],
+      "shots": [
+        [
+          "holy-feed.webp",
+          "일용할말씀 앱에서 시편 95:1-3을 읽는 화면"
+        ],
+        [
+          "holy-context.webp",
+          "앞뒤 구절을 함께 보여 주는 문맥 보기 화면"
+        ],
+        [
+          "holy-large.webp",
+          "큰 글씨로 본 말씀 화면"
+        ]
+      ],
+      "faq": [
+        [
+          "일용할말씀은 어떤 앱인가요?",
+          "성경 구절을 한 장씩 넘기며 읽는 앱입니다. 위로, 고난 극복, 힘, 감사, 구원, 평안을 주제로 고른 말씀이 나옵니다."
+        ],
+        [
+          "인터넷 없이도 읽을 수 있나요?",
+          "네. 성경 본문이 앱에 들어 있어 인터넷 연결 없이도 말씀을 볼 수 있습니다."
+        ],
+        [
+          "회원가입을 해야 하나요?",
+          "아니요. 말씀은 가입하지 않아도 읽을 수 있습니다. 좋아요와 저장을 쓰려면 로그인이 필요합니다."
+        ],
+        [
+          "성경 본문은 무엇을 쓰나요?",
+          "성경전서 개역한글판 © 대한성서공회 1961."
+        ],
+        [
+          "앱에 광고가 나오나요?",
+          "네. 말씀 사이에 광고가 나옵니다. 「일용할말씀 Plus」를 한 번 구매하면 광고가 제거됩니다. 구독이 아닙니다."
+        ],
+        [
+          "어디에서 받을 수 있나요?",
+          "App Store와 Google Play에서 「일용할말씀」을 검색하면 됩니다."
+        ]
+      ],
+      "legal": [
+        [
+          "개인정보처리방침",
+          "https://holy.newarklabs.io/privacy.html"
+        ],
+        [
+          "이용약관",
+          "https://holy.newarklabs.io/terms.html"
+        ]
+      ],
+      "articles_title": "상황별로 읽는 말씀"
+    },
+    "en": {
+      "name": "일용할말씀",
+      "title": "일용할말씀 | A Bible app that shows one verse at a time",
+      "description": "일용할말씀 is a Bible verse app by New Ark. Swipe through verses chosen for comfort, strength, gratitude and peace, in Korean or English. On iPhone and Android.",
+      "tagline": "A Bible app that shows one verse at a time",
+      "answer": "일용할말씀 is a Bible verse app by New Ark. Each swipe brings up one verse for comfort and strength. It's an easy way to read a little Scripture when you have a few minutes or aren't sure where to start.",
+      "features": [
+        [
+          "One verse at a time",
+          "Verses chosen for comfort, hardship, strength, gratitude, salvation and peace appear one by one. The next verse comes up after a set time, and a tap pauses it."
+        ],
+        [
+          "Verses in context",
+          "Tap \"Context\" to read the three verses before and after."
+        ],
+        [
+          "Verse of the Day",
+          "Get one verse a day as a notification, at a time you choose."
+        ],
+        [
+          "Korean or English",
+          "The app follows your phone's language. Read the King James Version in English or the Korean Revised Version in Korean, and change the language in settings."
+        ],
+        [
+          "Text size",
+          "Tap \"Text\" to choose from four sizes."
+        ],
+        [
+          "Share as an image",
+          "Turn a verse into an image and send it to family or friends."
+        ],
+        [
+          "Saved verses",
+          "Sign in to see the verses you've liked and saved on your other devices."
+        ]
+      ],
+      "shots": [],
+      "faq": [
+        [
+          "What is 일용할말씀?",
+          "It's a Bible app that shows one verse at a time, with verses chosen for comfort, hardship, strength, gratitude, salvation and peace."
+        ],
+        [
+          "Can I read without an internet connection?",
+          "Yes. The Bible text is stored in the app, so you can read offline."
+        ],
+        [
+          "Do I need an account?",
+          "No. You can read verses without signing up. Liking and saving verses requires signing in."
+        ],
+        [
+          "Which Bible translations does it use?",
+          "The King James Version in English and the Korean Revised Version (© Korean Bible Society 1961) in Korean."
+        ],
+        [
+          "Does the app have ads?",
+          "Yes, ads appear between verses. A one-time purchase of 일용할말씀 Plus removes them. It isn't a subscription."
+        ],
+        [
+          "Where can I get it?",
+          "Search for 일용할말씀 on the App Store or Google Play."
+        ]
+      ],
+      "legal": [
+        [
+          "Privacy Policy (Korean)",
+          "https://holy.newarklabs.io/privacy.html"
+        ],
+        [
+          "Terms of Use (Korean)",
+          "https://holy.newarklabs.io/terms.html"
+        ]
+      ],
+      "ios": "https://apps.apple.com/app/id6839673506"
+    }
+  },
+  "haru": {
+    "primary": "ko",
+    "accent": "#b02a35",
+    "accent_dark": "#ff8a90",
+    "category": "EducationalApplication",
+    "ios": "https://apps.apple.com/kr/app/id6839658257",
+    "android": "https://play.google.com/store/apps/details?id=com.newark.haruenglish",
+    "ko": {
+      "name": "하루한줄",
+      "title": "하루한줄 | 하루 한 줄씩 배우는 육아영어 앱",
+      "description": "하루한줄은 만 2~6세 자녀를 둔 부모님이 아이에게 바로 건네는 영어를 매일 한 줄씩 배우는 육아영어 앱이에요. 아이폰과 안드로이드에서 쓸 수 있어요.",
+      "tagline": "아이에게 바로 건네는 영어, 하루에 한 줄",
+      "answer": "하루한줄은 뉴아크(New Ark)가 만든 육아영어 앱이에요. 아이를 깨울 때, 등원 준비를 할 때, 잠자리에 들기 전처럼 매일 겪는 상황에서 쓸 영어 표현을 하루 한 줄씩 보여 줘요. 만 2~6세 자녀를 둔 부모님을 위해 만들었어요.",
+      "features": [
+        [
+          "오늘의 표현",
+          "영어 표현과 한국어 뜻을 매일 볼 수 있어요. 하루에 볼 표현 수는 1~5개 중에서 골라요."
+        ],
+        [
+          "짧게, 문장으로",
+          "같은 뜻을 짧은 표현과 완전한 문장, 두 가지로 볼 수 있어요."
+        ],
+        [
+          "오늘 써봤어요",
+          "아이에게 직접 써 본 표현을 표시할 수 있어요."
+        ],
+        [
+          "저장",
+          "다시 쓰고 싶은 표현을 저장 탭에 모아 둘 수 있어요."
+        ],
+        [
+          "알림",
+          "오전 8시, 낮 12시, 오후 3시 중에서 필요한 알림만 켤 수 있어요."
+        ],
+        [
+          "표현팩",
+          "등원·하원, 아침 기상, 잠자리처럼 더 배우고 싶은 상황의 표현을 골라 볼 수 있어요. 한 번 구매하면 계속 볼 수 있어요."
+        ]
+      ],
+      "shots": [
+        [
+          "haru-today.webp",
+          "하루한줄 앱의 오늘의 한 줄 화면"
+        ],
+        [
+          "haru-short-full.webp",
+          "짧은 표현과 문장을 골라 보는 화면"
+        ],
+        [
+          "haru-saved.webp",
+          "저장한 영어 표현을 모아 보는 화면"
+        ]
+      ],
+      "faq": [
+        [
+          "하루한줄은 어떤 앱인가요?",
+          "부모님이 아이에게 바로 건넬 수 있는 영어 표현을 매일 한 줄씩 배우는 육아영어 앱이에요."
+        ],
+        [
+          "몇 살 아이를 둔 부모에게 맞나요?",
+          "만 2~6세 자녀를 둔 부모님을 위해 만들었어요. 아이가 아니라 부모님이 보고 말해 주는 앱이에요."
+        ],
+        [
+          "영어를 잘 못해도 쓸 수 있나요?",
+          "네. 표현마다 한국어 뜻과 쓰는 상황이 함께 나와요. 짧은 표현부터 골라 볼 수도 있어요."
+        ],
+        [
+          "무료로 쓸 수 있나요?",
+          "오늘의 표현은 매일 무료로 볼 수 있어요. 상황별 표현팩은 필요할 때 따로 구매해요."
+        ],
+        [
+          "회원가입이 필요한가요?",
+          "아니요. 회원가입이나 로그인 없이 바로 쓸 수 있어요."
+        ],
+        [
+          "어디에서 받을 수 있나요?",
+          "App Store와 Google Play에서 「하루한줄」을 검색하면 돼요."
+        ]
+      ],
+      "legal": [
+        [
+          "개인정보 처리방침",
+          "https://haruenglish.newarklabs.io/privacy/"
+        ]
+      ],
+      "articles_title": "상황별 육아영어 표현"
+    },
+    "en": {
+      "name": "Haru Hanjul",
+      "title": "Haru Hanjul | One line of everyday English a day for parents",
+      "description": "Haru Hanjul is an app by New Ark that gives Korean-speaking parents one line of English a day to say to their child. For parents of children ages 2 to 6. On iPhone and Android in South Korea.",
+      "tagline": "One line of English a day to say to your child",
+      "answer": "Haru Hanjul (하루한줄) is an app by New Ark for Korean-speaking parents. Each day it shows a line of English for moments you share with your child, like waking up, getting ready for daycare and bedtime. It's made for parents of children ages 2 to 6, and the app itself is in Korean.",
+      "features": [
+        [
+          "Today's lines",
+          "See English lines with their Korean meaning every day. Choose how many to see, from 1 to 5."
+        ],
+        [
+          "Short or full",
+          "See the same idea as a short phrase or a full sentence."
+        ],
+        [
+          "Used it today",
+          "Mark the lines you've said to your child."
+        ],
+        [
+          "Saved lines",
+          "Keep the lines you want to use again in one place."
+        ],
+        [
+          "Reminders",
+          "Turn on the reminders you need: 8 AM, noon or 3 PM."
+        ],
+        [
+          "Phrase packs",
+          "Get more lines for the moments you want, such as daycare drop-off and pick-up, mornings and bedtime. Buy a pack once and keep it."
+        ]
+      ],
+      "shots": [
+        [
+          "haru-today-app.webp",
+          "Today's line in the Haru Hanjul app"
+        ],
+        [
+          "haru-short-full-app.webp",
+          "Choosing between a short phrase and a full sentence"
+        ],
+        [
+          "haru-saved-app.webp",
+          "A list of saved English lines"
+        ]
+      ],
+      "faq": [
+        [
+          "What is Haru Hanjul?",
+          "It's an app that helps Korean-speaking parents learn one line of English a day to say to their child."
+        ],
+        [
+          "What ages is it for?",
+          "It's made for parents of children ages 2 to 6. Parents read the lines and say them, rather than handing the app to the child."
+        ],
+        [
+          "Can I use it if my English isn't strong?",
+          "Yes. Every line comes with its Korean meaning and when to use it, and you can start with the short phrases."
+        ],
+        [
+          "Is it free?",
+          "You can see the daily lines for free. Phrase packs for specific moments are sold separately."
+        ],
+        [
+          "Do I need an account?",
+          "No. You can start without signing up or signing in."
+        ],
+        [
+          "Where can I get it?",
+          "Search for 하루한줄 on the App Store or Google Play in South Korea."
+        ]
+      ],
+      "legal": [
+        [
+          "Privacy Policy (Korean)",
+          "https://haruenglish.newarklabs.io/privacy/"
+        ]
+      ]
+    }
+  },
+  "becom": {
+    "primary": "en",
+    "accent": "#b8500a",
+    "accent_dark": "#f59a55",
+    "category": "HealthApplication",
+    "ios": "https://apps.apple.com/us/app/id6844493438",
+    "android": "https://play.google.com/store/apps/details?id=com.newark.becom",
+    "en": {
+      "name": "becom",
+      "title": "becom | Habit tracker with LIVE and a daily Top 10",
+      "description": "becom is a habit tracker by New Ark. Write a mission, build daily routines, keep your streak and see where you rank today. On iPhone and Android.",
+      "tagline": "A habit tracker that shows who else is showing up",
+      "answer": "becom is a habit tracker app by New Ark for iPhone and Android. You write a one-sentence mission, group your habits into daily routines and check them off to build a streak. LIVE shows how many people have opened it recently, and the Top 10 shows where you rank today.",
+      "features": [
+        [
+          "Mission first",
+          "Start with one sentence about who you want to become, then build routines around it."
+        ],
+        [
+          "Daily routines",
+          "Group habits into routines, pick one and check off each habit as you go."
+        ],
+        [
+          "LIVE",
+          "See how many people have opened LIVE recently and which countries they're in."
+        ],
+        [
+          "Daily Top 10",
+          "Completed habits add to your score. Open the Top 10 to see your score and rank for the day."
+        ],
+        [
+          "Streak rescue",
+          "Missed yesterday? You can rescue your streak when the option is offered."
+        ],
+        [
+          "Weekly summary",
+          "Look back at your week before you plan the next one."
+        ]
+      ],
+      "shots": [],
+      "faq": [
+        [
+          "What is becom?",
+          "becom (b-e-c-o-m) is a habit tracker app made by New Ark, a software company in Seoul."
+        ],
+        [
+          "Is becom available on iPhone?",
+          "Yes. becom is on the App Store and Google Play. Availability varies by country."
+        ],
+        [
+          "Is becom free?",
+          "becom is free to download and use with up to 3 active routines. becom PRO adds unlimited routines and removes ads."
+        ],
+        [
+          "What happens if I miss a day?",
+          "If you missed yesterday, you can use streak rescue when it's offered. On the free plan, you watch an ad first. With PRO, you skip the ad."
+        ]
+      ],
+      "legal": [
+        [
+          "becom website",
+          "https://becom-4db26.web.app/"
+        ],
+        [
+          "Privacy Policy and Terms",
+          "https://becom-4db26.web.app/legal"
+        ]
+      ],
+      "articles_title": "Guides",
+      "links": [
+        [
+          "What to do when you break a habit streak",
+          "https://becom-4db26.web.app/guides/break-habit-streak"
+        ],
+        [
+          "How to keep a habit streak going",
+          "https://becom-4db26.web.app/guides/keep-habit-streak"
+        ]
+      ]
+    },
+    "ko": {
+      "name": "becom",
+      "title": "becom | LIVE와 오늘의 Top 10이 있는 습관 기록 앱",
+      "description": "becom은 뉴아크가 만든 습관 기록 앱이에요. 미션을 한 문장으로 적고, 매일의 루틴을 만들고, 연속 기록을 이어 가며 오늘의 순위를 확인해요. 아이폰과 안드로이드에서 쓸 수 있어요.",
+      "tagline": "함께 해내는 사람들이 보이는 습관 기록 앱",
+      "answer": "becom은 뉴아크(New Ark)가 만든 습관 기록 앱이에요. 되고 싶은 모습을 한 문장으로 적고, 습관을 루틴으로 묶어 하나씩 체크하면서 연속 기록을 쌓아요. LIVE에서는 최근에 몇 명이 들어왔는지, Top 10에서는 오늘 내 순위가 몇 위인지 볼 수 있어요.",
+      "features": [
+        [
+          "미션부터",
+          "어떤 사람이 되고 싶은지 한 문장으로 적고, 거기에 맞춰 루틴을 만들어요."
+        ],
+        [
+          "매일의 루틴",
+          "습관을 루틴으로 묶고, 하나를 골라 끝낸 습관을 차례로 체크해요."
+        ],
+        [
+          "LIVE",
+          "최근에 LIVE를 연 사람이 몇 명인지, 어느 나라에 있는지 볼 수 있어요."
+        ],
+        [
+          "오늘의 Top 10",
+          "습관을 끝내면 점수가 올라가요. Top 10에서 오늘의 점수와 순위를 확인해요."
+        ],
+        [
+          "연속 기록 되살리기",
+          "어제 놓쳤다면, 되살리기 안내가 나올 때 연속 기록을 이어 갈 수 있어요."
+        ],
+        [
+          "주간 요약",
+          "다음 주를 계획하기 전에 지난 한 주를 돌아봐요."
+        ]
+      ],
+      "shots": [],
+      "faq": [
+        [
+          "becom은 어떤 앱인가요?",
+          "서울에 있는 소프트웨어 회사 뉴아크가 만든 습관 기록 앱이에요."
+        ],
+        [
+          "앱을 한국어로 쓸 수 있나요?",
+          "아니요. 지금은 앱 화면이 영어로만 나와요."
+        ],
+        [
+          "아이폰에서도 쓸 수 있나요?",
+          "네. App Store와 Google Play에 모두 있어요. 나라에 따라 받지 못할 수도 있어요."
+        ],
+        [
+          "무료로 쓸 수 있나요?",
+          "네. 루틴 3개까지 무료로 쓸 수 있어요. becom PRO에서는 루틴을 제한 없이 만들 수 있고 광고가 나오지 않아요."
+        ],
+        [
+          "하루를 놓치면 어떻게 되나요?",
+          "어제 놓쳤다면, 되살리기 안내가 나올 때 연속 기록을 이어 갈 수 있어요. 무료로 쓸 때는 광고를 먼저 봐야 하고, PRO에서는 광고 없이 바로 돼요."
+        ]
+      ],
+      "legal": [
+        [
+          "becom 웹사이트(영어)",
+          "https://becom-4db26.web.app/"
+        ],
+        [
+          "개인정보처리방침·이용약관(영어)",
+          "https://becom-4db26.web.app/legal"
+        ]
+      ],
+      "ios": "https://apps.apple.com/app/id6844493438"
+    }
+  }
+}
