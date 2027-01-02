@@ -117,7 +117,10 @@ LANG_CSS = """.lang{display:inline-flex;margin-left:auto;padding:3px;border:1px 
 """
 # 고른 언어를 기억해 두었다가 다음에 다른 언어 주소로 들어오면 옮겨 준다. 고른 적이 없으면 휴대폰(브라우저) 언어를 보고,
 # 한국어가 아니면 영어로 연다. 검색 로봇은 옮기지 않는다(로봇은 영어로 표시되어 한국어 페이지를 못 읽게 된다).
-LANG_JS = """(function(){var d=document.documentElement,s;try{s=localStorage.getItem("lang")}catch(e){}
+# 인스타그램 계정은 한국인 대상이라, 인스타에서 온 방문은 휴대폰 언어나 전에 고른 언어와 상관없이 한국어 페이지를 그대로 연다.
+LANG_JS = """(function(){var d=document.documentElement,s,g=/instagram/i.test(navigator.userAgent)||/^https?:\\/\\/([a-z0-9-]+\\.)*instagram\\.com(\\/|$)/i.test(document.referrer)||/[?&]utm_source=instagram(&|$)/i.test(location.search);
+try{s=localStorage.getItem("lang");if(g)sessionStorage.setItem("ig","1");else g=sessionStorage.getItem("ig")}catch(e){}
+if(g&&d.lang==="ko")return;
 if(!s&&d.lang==="ko"&&!/^ko/i.test(navigator.language||"ko")&&!/bot|crawl|spider/i.test(navigator.userAgent))s="en";
 if(s&&s!==d.lang&&d.dataset.alt)location.replace(d.dataset.alt+location.search+location.hash)})()"""
 LANG_CLICK = """document.querySelectorAll(".lang a").forEach(function(a){if(location.search)a.href+=location.search;
