@@ -1,6 +1,6 @@
 # New Ark (뉴아크)
 
-> New Ark is a software company in Seoul that makes simple mobile apps: 일용할말씀 (Bible verse app, Korean), 하루한줄 (daily English phrases for parents, Korean) and becom (habit tracker, English).
+> New Ark is a software company in Seoul that makes simple mobile apps: 일용할말씀 (Bible verse app, Korean and English), 하루한줄 (daily English phrases for parents, Korean) and becom (habit tracker, English).
 
 ## 일용할말씀
 일용할말씀은 뉴아크(New Ark)가 만든 성경 말씀 앱입니다. 화면을 넘길 때마다 위로와 힘이 되는 말씀이 한 구절씩 나옵니다. 성경을 어디서부터 읽어야 할지 막막할 때, 짧은 시간에 한 구절씩 읽기 좋습니다.
@@ -25,6 +25,6 @@
 ## becom
 becom is a habit tracker app by New Ark for iPhone and Android. You write a one-sentence mission, group your habits into daily routines and check them off to build a streak. LIVE shows how many people have opened it recently, and the Top 10 shows where you rank today.
 
-- [becom](https://newarklabs.io/becom/): becom is a habit tracker by New Ark. Write a mission, build daily routines, keep your streak and see where you rank today. On iPhone and Android.
+- [becom](https://newarklabs.io/en/becom/): becom is a habit tracker by New Ark. Write a mission, build daily routines, keep your streak and see where you rank today. On iPhone and Android.
 - [App Store](https://apps.apple.com/us/app/id6844493438)
 - [Google Play](https://play.google.com/store/apps/details?id=com.newark.becom)

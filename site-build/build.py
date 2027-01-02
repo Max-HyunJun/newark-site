@@ -6,7 +6,7 @@
     python3 site-build/build.py check [<krv.tsv.gz> <bundle.json>]  페이지 검사. 원본을 주면 글자까지 대조한다
 
 글을 더할 때는 content/<앱>-<이름>.json만 만들고 fill → build → check 순서로 돌린다. 만들어진 HTML은 손으로 고치지 않는다.
-첫 화면(/index.html)은 손으로 쓴 파일이고, 글 목록 부분(<!-- articles:앱 -->)만 채운다.
+한국어는 /, 영어는 /en/ 아래에 같은 구조로 만든다. 소개 문구는 content/apps.json과 home.json의 ko·en에 적고, 글은 한국어만 있다.
 """
 import glob
 import gzip
@@ -35,8 +35,8 @@ BANNED = {
     "becom": r"lifetime|\$\d|free trial|no feed",
 }
 T = {
-    "ko": {"home": "뉴아크", "get": "앱 받기", "feat": "이런 기능이 있어요", "faq": "자주 묻는 질문", "more": "함께 읽어 보세요", "upd": "고친 날짜", "ios": "App Store에서 받기", "android": "Google Play에서 받기", "tm": "Apple과 Apple 로고는 미국과 다른 국가 및 지역에 등록된 Apple Inc.의 상표이며, App Store는 Apple Inc.의 서비스 표시입니다. Google Play 및 Google Play 로고는 Google LLC의 상표입니다."},
-    "en": {"home": "New Ark", "get": "Get the app", "feat": "What you can do", "faq": "FAQ", "more": "Read next", "upd": "Updated", "ios": "Get it on the App Store", "android": "Get it on Google Play", "tm": "Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC."},
+    "ko": {"home": "뉴아크", "feat": "이런 기능이 있어요", "faq": "자주 묻는 질문", "more": "함께 읽어 보세요", "upd": "고친 날짜", "ios": "App Store에서 받기", "android": "Google Play에서 받기", "lang": "언어", "tm": "Apple과 Apple 로고는 미국과 다른 국가 및 지역에 등록된 Apple Inc.의 상표이며, App Store는 Apple Inc.의 서비스 표시입니다. Google Play 및 Google Play 로고는 Google LLC의 상표입니다."},
+    "en": {"home": "New Ark", "feat": "What you can do", "faq": "FAQ", "more": "Read next", "upd": "Updated", "ios": "Get it on the App Store", "android": "Get it on Google Play", "lang": "Language", "tm": "Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC."},
 }
 ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "New Ark", "alternateName": "뉴아크", "url": SITE + "/", "email": "support@newarklabs.io"}
 e = html.escape
@@ -51,8 +51,17 @@ def apps():
     return load(os.path.join(HERE, "content", "apps.json"))
 
 
+def localized(app, lang):
+    """공통 값에 그 언어의 문구를 얹는다."""
+    return {**{k: v for k, v in app.items() if k not in T}, **app[lang], "lang": lang}
+
+
+def url(lang, key="", slug=""):
+    return ("/en/" if lang == "en" else "/") + "".join(p + "/" for p in (key, slug) if p)
+
+
 def article_paths():
-    return sorted(p for p in glob.glob(os.path.join(HERE, "content", "*.json")) if not p.endswith("apps.json"))
+    return sorted(p for p in glob.glob(os.path.join(HERE, "content", "*.json")) if os.path.basename(p) not in ("apps.json", "home.json"))
 
 
 def articles():
@@ -101,14 +110,77 @@ def fill(krv, bundle):
 
 
 # ---------- 화면 ----------
+LANG_CSS = """.lang{display:inline-flex;margin-left:auto;padding:3px;border:1px solid var(--ln);border-radius:99px;background:var(--cd);font-size:.88rem;line-height:1.4}
+.lang a{padding:5px 13px;border-radius:99px;color:var(--mu);text-decoration:none}
+.lang a:hover{text-decoration:none;color:var(--fg)}
+.lang a[aria-current]{background:var(--fg);color:var(--bg);font-weight:600}
+"""
+# 고른 언어를 기억해 두었다가 다음에 다른 언어 주소로 들어오면 옮겨 준다. 고른 적이 없으면 그대로 둔다.
+LANG_JS = """(function(){var d=document.documentElement,s;try{s=localStorage.getItem("lang")}catch(e){}
+if(s&&s!==d.lang&&d.dataset.alt)location.replace(d.dataset.alt+location.search+location.hash)})()"""
+LANG_CLICK = """document.querySelectorAll(".lang a").forEach(function(a){if(location.search)a.href+=location.search;
+a.addEventListener("click",function(){try{localStorage.setItem("lang",a.lang)}catch(e){}})})"""
+
+
+def switch(lang, ko, en):
+    """한국어·영어 전환 버튼. ko·en은 각 언어의 주소."""
+    return f'<div class="lang" role="group" aria-label="{T[lang]["lang"]}">' + "".join(
+        f'<a href="{u}" lang="{code}" hreflang="{code}"' + (' aria-current="true"' if code == lang else "") + f">{name}</a>"
+        for code, u, name in (("ko", ko, "한국어"), ("en", en, "English"))) + "</div>"
+
+
+def alternates(ko, en):
+    return "".join(f'<link rel="alternate" hreflang="{c}" href="{SITE}{u}">\n' for c, u in (("ko", ko), ("en", en), ("x-default", ko)))
+
+
+HOME_CSS = """@font-face{font-family:Rajdhani;font-weight:400;font-display:swap;src:url(/fonts/rajdhani-latin-400.woff2) format("woff2")}
+@font-face{font-family:Rajdhani;font-weight:600;font-display:swap;src:url(/fonts/rajdhani-latin-600.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:400;font-display:swap;src:url(/fonts/pretendard-Regular.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:600;font-display:swap;src:url(/fonts/pretendard-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-weight:600;font-display:swap;src:url(/fonts/playfair-display-latin-600.woff2) format("woff2")}
+:root{--bg:#fdf9f5;--fg:#0c0a08;--mu:#6b645c;--cd:#fff;--ln:#ebe4da}
+@media(prefers-color-scheme:dark){:root{--bg:#0c0a08;--fg:#fdf9f5;--mu:#a39b90;--cd:#161411;--ln:#2a2621}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI",Helvetica,Arial,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+main{max-width:760px;margin:0 auto;padding:20px 20px 40px}
+h1{font:600 clamp(2.4rem,7vw,3.6rem)/1.1 "Playfair Display",Georgia,serif;margin:0 0 16px;letter-spacing:-.01em}
+.lead{font-size:1.15rem;color:var(--mu);max-width:34em;margin:0}
+h2{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin:64px 0 16px}
+.app{display:flex;gap:18px;align-items:flex-start;background:var(--cd);border:1px solid var(--ln);border-radius:20px;padding:22px;margin-bottom:16px}
+.app img{width:72px;height:72px;border-radius:16px;flex:none}
+.app h3{margin:0;font-size:1.5rem;line-height:1.2}
+.app p{margin:8px 0 12px}
+.badge{display:inline-block;font-size:.78rem;font-weight:600;padding:2px 10px;border-radius:99px;margin-bottom:8px}
+.links a{display:inline-block;margin-right:16px;font-weight:600;text-decoration:none}
+.links a:hover{text-decoration:underline}
+.becom h3{font-family:Rajdhani,sans-serif;font-weight:600;font-size:1.8rem;letter-spacing:.02em}
+.becom p,.becom .links{font-family:Rajdhani,sans-serif;font-weight:400;font-size:1.1rem}
+.becom .badge{background:#f07c2d22;color:#d9640f}
+.becom a{color:#d9640f}
+.haru{font-family:Pretendard,-apple-system,sans-serif}
+.haru h3{font-weight:600}
+.haru .badge{background:#e8394422;color:#d02b37}
+.haru a{color:#d02b37}
+@media(prefers-color-scheme:dark){.becom a,.becom .badge{color:#f59a55}.haru a,.haru .badge{color:#ff7a82}}
+.holy h3{font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.holy .badge{background:#7d560022;color:#7d5600}
+.holy a{color:#7d5600}
+@media(prefers-color-scheme:dark){.holy a,.holy .badge{color:#e0b559}}
+.reads{margin-top:10px;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:.95rem;word-break:keep-all}
+.reads a{display:block;padding:3px 0}
+a.mail{color:inherit}
+footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--ln);font-size:.9rem;color:var(--mu)}
+@media(max-width:480px){.app{flex-direction:column}}
+.bar{display:flex;margin-bottom:40px}
+"""
 CSS = """*{box-sizing:border-box}
 :root{--bg:#fdf9f5;--fg:#17130f;--mu:#665f57;--cd:#fff;--ln:#e8e0d5}
 @media(prefers-color-scheme:dark){:root{--bg:#0f0d0b;--fg:#f7f2ec;--mu:#aca497;--cd:#1a1714;--ln:#302b25}}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Helvetica,Arial,sans-serif;word-break:keep-all;overflow-wrap:break-word}
 main,nav,footer{max-width:720px;margin:0 auto;padding-inline:20px}
-nav{display:flex;gap:8px;flex-wrap:wrap;padding-block:20px;font-size:.95rem;color:var(--mu)}
+nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-block:16px;font-size:.95rem;color:var(--mu)}
 a{color:var(--ac);text-underline-offset:3px}
-nav a{color:inherit;text-decoration:none}nav a:hover{text-decoration:underline}
+nav>a{color:inherit;text-decoration:none}nav>a:hover{text-decoration:underline}
 .top{display:flex;gap:18px;align-items:center;margin:28px 0 20px}
 .top img{width:80px;height:80px;border-radius:18px;flex:none}
 .top p{margin:4px 0 0;color:var(--mu);text-wrap:balance}
@@ -144,7 +216,7 @@ blockquote{margin:12px 0;font:1.22rem/1.8 "AppleMyungjo","Nanum Myeongjo","Noto 
 .app p{margin:0 0 10px}
 .src,footer{font-size:.9rem;color:var(--mu)}
 footer{margin-top:64px;padding-block:20px 40px;border-top:1px solid var(--ln)}
-footer a{color:inherit;margin-right:14px}
+footer a{display:inline-block;color:inherit;margin-right:14px}
 @media(max-width:480px){.app{flex-direction:column;align-items:flex-start}
 .top{margin-top:8px}
 .shots{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin:24px -20px 0;padding:0 20px;scroll-padding:0 20px}
@@ -202,7 +274,7 @@ def faq_ld(items):
 
 
 def app_ld(app, key):
-    return {"@type": "MobileApplication", "@id": f"{SITE}/{key}/#app", "name": app["name"], "url": f"{SITE}/{key}/", "description": app["description"],
+    return {"@type": "MobileApplication", "@id": f"{SITE}/{key}/#app", "name": app["name"], "url": SITE + url(app["lang"], key), "description": app["description"],
             "applicationCategory": app["category"], "operatingSystem": "iOS, Android", "inLanguage": app["lang"],
             "image": f"{SITE}/assets/{key}-icon.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW" if app["lang"] == "ko" else "USD"},
             "sameAs": [app["ios"], app["android"]], "publisher": {"@id": SITE + "/#org"}}
@@ -213,17 +285,22 @@ def crumbs(*pairs):
 
 
 def page(app, key, path, title, desc, body, graph, kind):
+    lang, en, translated = app["lang"], url("en", key), path in (url("ko", key), url("en", key))
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
     legal = "".join(f'<a href="{u}">{e(n)}</a>' for n, u in app["legal"])
-    crumb = f'<a href="/">{T[app["lang"]]["home"]}</a>' + (f'<span aria-hidden="true">/</span><a href="/{key}/">{e(app["name"])}</a>' if path != f"/{key}/" else "")
+    crumb = f'<a href="{url(lang)}">{T[lang]["home"]}</a>' + ("" if translated else f'<span aria-hidden="true">/</span><a href="{url(lang, key)}">{e(app["name"])}</a>')
+    # 글은 영어판이 없어서 English를 누르면 영어 앱 소개로 간다
+    crumb += switch(lang, url("ko", key) if translated else path, en)
+    alt = f' data-alt="{url("en" if lang == "ko" else "ko", key)}"' if translated else ""
     return f"""<!doctype html>
-<html lang="{app['lang']}">
+<html lang="{lang}"{alt}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{SITE}{path}">
+{alternates(url("ko", key), en) if translated else ""}<script>{LANG_JS}</script>
 <link rel="icon" href="/assets/{key}-icon.png">
 <meta property="og:type" content="{kind}">
 <meta property="og:site_name" content="New Ark">
@@ -241,14 +318,15 @@ def page(app, key, path, title, desc, body, graph, kind):
 {body}
 </main>
 <footer>{legal}<a href="mailto:support@newarklabs.io">support@newarklabs.io</a><p>© 2026 New Ark<br>{T[app["lang"]]["tm"]}</p></footer>
-<script>{PICK_JS}</script>
+<script>{PICK_JS}
+{LANG_CLICK}</script>
 </body>
 </html>
 """
 
 
 def app_page(key, app, arts):
-    t, path = T[app["lang"]], f"/{key}/"
+    t, path = T[app["lang"]], url(app["lang"], key)
     b = [f'<div class="top"><img src="/assets/{key}-icon.png" alt="{e(app["name"])}" width="80" height="80"><div><h1>{e(app["name"])}</h1><p>{e(app["tagline"])}</p></div></div>', buttons(app, key, key)]
     if app["shots"]:
         b.append('<div class="shots">' + "".join(f'<img src="/assets/{f}" alt="{e(alt)}" width="{image_size(f)[0]}" height="{image_size(f)[1]}">' for f, alt in app["shots"]) + "</div>")
@@ -258,7 +336,65 @@ def app_page(key, app, arts):
     if links:
         b.append(f'<h2>{e(app["articles_title"])}</h2><ul class="list">' + "".join(f'<li><a href="{u}">{e(n)}</a></li>' for n, u in links) + "</ul>")
     b.append(f'<h2>{t["faq"]}</h2>' + faq_html(app["faq"]))
-    return page(app, key, path, app["title"], app["description"], "\n".join(b), [ORG, app_ld(app, key), faq_ld(app["faq"]), crumbs(("New Ark", "/"), (app["name"], path))], "website")
+    return page(app, key, path, app["title"], app["description"], "\n".join(b), [ORG, app_ld(app, key), faq_ld(app["faq"]), crumbs(("New Ark", url(app["lang"])), (app["name"], path))], "website")
+
+
+def home_page(lang, A, arts, H):
+    h, path = H[lang], url(lang)
+    cards = []
+    for key, app in A.items():
+        a = localized(app, lang)
+        reads = "".join(f'<a href="{url(lang, key, x["slug"])}">{e(x["title"])}</a>' for x in arts if x["app"] == key and lang == "ko")
+        cards.append(f"""<article class="app {key}">
+<img src="/assets/{key}-icon.png" alt="" width="72" height="72">
+<div>
+<span class="badge">{h["on"]}</span>
+<h3>{e(a["name"])}</h3>
+<p>{e(h["cards"][key])}</p>
+<div class="links"><a href="{url(lang, key)}">{h["more"]}</a><a href="{a["ios"]}">App Store</a><a href="{a["android"]}">Google Play</a></div>
+{f'<div class="reads">{reads}</div>' if reads else ""}
+</div>
+</article>""")
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        {**ORG, "description": H["en"]["description"], "address": {"@type": "PostalAddress", "addressLocality": "Seoul", "addressCountry": "KR"}},
+        {"@type": "WebSite", "name": "New Ark", "url": SITE + "/", "inLanguage": ["ko", "en"], "publisher": {"@id": SITE + "/#org"}}]}, ensure_ascii=False)
+    mail = '<a class="mail" href="mailto:support@newarklabs.io">support@newarklabs.io</a>'
+    body = "\n\n".join(cards)
+    return f"""<!doctype html>
+<html lang="{lang}" data-alt="{url("en" if lang == "ko" else "ko")}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(h["title"])}</title>
+<meta name="description" content="{e(h["description"])}">
+<link rel="canonical" href="{SITE}{path}">
+{alternates("/", "/en/")}<script>{LANG_JS}</script>
+<meta property="og:title" content="New Ark">
+<meta property="og:description" content="{e(h["description"])}">
+<meta property="og:url" content="{SITE}{path}">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/home.css">
+<script type="application/ld+json">{ld}</script>
+</head>
+<body>
+<main>
+<div class="bar">{switch(lang, "/", "/en/")}</div>
+<h1>New Ark</h1>
+<p class="lead">{e(h["lead"])}</p>
+
+<h2>{h["apps"]}</h2>
+
+{body}
+
+<h2>{h["contact"]}</h2>
+<p>{h["contact_text"].format(mail=mail)}</p>
+
+<footer>{h["footer"]}</footer>
+</main>
+<script>{LANG_CLICK}</script>
+</body>
+</html>
+"""
 
 
 def item_html(it):
@@ -296,29 +432,30 @@ def image_size(name):
 
 
 def build():
-    A, arts = apps(), articles()
-    write("assets/site.css", CSS)
-    urls = [("/", max(a["updated"] for a in arts))]
-    for key, app in A.items():
-        mine = [a for a in arts if a["app"] == key]
-        write(f"{key}/index.html", app_page(key, app, mine))
-        urls.append((f"/{key}/", max([a["updated"] for a in mine], default=urls[0][1])))
-        for a in mine:
-            write(f"{key}/{a['slug']}/index.html", article_page(a, app, [s for s in mine if s is not a]))
-            urls.append((f"/{key}/{a['slug']}/", a["updated"]))
+    A, arts, H = apps(), articles(), load(os.path.join(HERE, "content", "home.json"))
+    write("assets/site.css", CSS + LANG_CSS)
+    write("assets/home.css", HOME_CSS + LANG_CSS)
+    newest = max(a["updated"] for a in arts)
+    urls = []
+    for lang in T:
+        write(url(lang)[1:] + "index.html", home_page(lang, A, arts, H))
+        urls.append((url(lang), newest))
+        for key in A:
+            app, mine = localized(A[key], lang), [a for a in arts if a["app"] == key and lang == "ko"]
+            write(url(lang, key)[1:] + "index.html", app_page(key, app, mine))
+            urls.append((url(lang, key), max([a["updated"] for a in mine], default=newest)))
+            for a in mine:
+                write(url(lang, key, a["slug"])[1:] + "index.html", article_page(a, app, [s for s in mine if s is not a]))
+                urls.append((url(lang, key, a["slug"]), a["updated"]))
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
-    L = ["# New Ark (뉴아크)", "", "> New Ark is a software company in Seoul that makes simple mobile apps: 일용할말씀 (Bible verse app, Korean), 하루한줄 (daily English phrases for parents, Korean) and becom (habit tracker, English).", ""]
-    for key, app in A.items():
-        L += [f"## {app['name']}", app["answer"], "", f"- [{app['name']}]({SITE}/{key}/): {app['description']}", f"- [App Store]({app['ios']})", f"- [Google Play]({app['android']})"]
+    L = ["# New Ark (뉴아크)", "", "> New Ark is a software company in Seoul that makes simple mobile apps: 일용할말씀 (Bible verse app, Korean and English), 하루한줄 (daily English phrases for parents, Korean) and becom (habit tracker, English).", ""]
+    for key in A:
+        app = localized(A[key], A[key]["primary"])
+        L += [f"## {app['name']}", app["answer"], "", f"- [{app['name']}]({SITE}{url(app['lang'], key)}): {app['description']}", f"- [App Store]({app['ios']})", f"- [Google Play]({app['android']})"]
         L += [f"- [{a['title']}]({SITE}/{key}/{a['slug']}/): {a['description']}" for a in arts if a["app"] == key] + [""]
     write("llms.txt", "\n".join(L))
-    home = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-    for key in A:
-        links = "".join(f'<a href="/{key}/{a["slug"]}/">{e(a["title"])}</a>' for a in arts if a["app"] == key)
-        home = re.sub(rf"(<!-- articles:{key} -->).*?(<!-- /articles -->)", lambda m: m[1] + links + m[2], home, flags=re.S)
-    write("index.html", home)
     print("만든 주소", len(urls))
 
 
@@ -337,7 +474,7 @@ def check(krv=None, bundle=None):
         for rule in (BANNED["all"], BANNED[name]):
             for m in re.finditer(rule, text, re.I):
                 bad.append(f"금지 문구 {name}/{d.get('slug', '소개')}: {m[0]}")
-    pages = [os.path.join(ROOT, "index.html")] + [p for k in A for p in glob.glob(os.path.join(ROOT, k, "**", "index.html"), recursive=True)]
+    pages = [os.path.join(ROOT, "index.html")] + [p for k in [*A, "en"] for p in glob.glob(os.path.join(ROOT, k, "**", "index.html"), recursive=True)]
     locs = set(re.findall(r"<loc>([^<]+)", open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()))
     titles = set()
     for p in pages:
@@ -350,6 +487,14 @@ def check(krv=None, bundle=None):
         if title in titles:
             bad.append(f"{rel}: 제목 중복")
         titles.add(title)
+        lang, here = re.search(r'<html lang="(\w+)"', s)[1], want[len(SITE):]
+        if (lang == "en") != here.startswith("/en/") or len(re.findall(r'aria-current="true"', s)) != 1 or f'href="{here}" lang="{lang}"' not in s:
+            bad.append(f"{rel}: 언어 전환 버튼이 지금 주소와 맞지 않음")
+        if lang == "en":  # 영어 화면에 한글이 섞이지 않게. 앱 이름과 전환 버튼만 예외
+            text = re.sub(r"<(script|style).*?</\1>", "", s, flags=re.S)
+            left = set(re.findall(r"[가-힣]+", text)) - {"한국어", "일용할말씀", "하루한줄"}
+            if left:
+                bad.append(f"{rel}: 영어 화면에 한글 {left}")
         if len(re.findall(r"<h1", s)) != 1:
             bad.append(f"{rel}: h1이 하나가 아님")
         for j in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
@@ -357,7 +502,7 @@ def check(krv=None, bundle=None):
         for g in re.findall(r'<div class="get">(.*?)</div>', s):
             if re.findall(r'data-os="(\w+)"', g) != ["ios", "android"] or "utm_source%3Dinstagram" not in g or len(re.findall(r"<img", g)) != 2:
                 bad.append(f"{rel}: 공식 배지 두 개 또는 인스타 표시가 빠짐")
-        for u in re.findall(r'(?:href|src)="(/[^"]*)"', s):
+        for u in re.findall(r'(?:href|src|data-alt)="(/[^"]*)"', s):
             f = os.path.join(ROOT, u.lstrip("/"))
             if not os.path.isfile(os.path.join(f, "index.html") if u.endswith("/") else f):
                 bad.append(f"{rel}: 없는 파일 {u}")

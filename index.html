@@ -1,102 +1,70 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko" data-alt="/en/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>New Ark | Simple mobile apps for everyday life</title>
-<meta name="description" content="New Ark is a software company based in Seoul. We make 일용할말씀, a Bible verse app, 하루한줄 (Haru Hanjul), a daily English phrase app for parents, and becom, a habit tracker.">
+<title>New Ark 뉴아크 | 일상에 쓰는 간단한 모바일 앱</title>
+<meta name="description" content="뉴아크는 서울에 있는 소프트웨어 회사예요. 성경 말씀 앱 일용할말씀, 육아영어 앱 하루한줄, 습관 기록 앱 becom을 만들어요.">
 <link rel="canonical" href="https://newarklabs.io/">
+<link rel="alternate" hreflang="ko" href="https://newarklabs.io/">
+<link rel="alternate" hreflang="en" href="https://newarklabs.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://newarklabs.io/">
+<script>(function(){var d=document.documentElement,s;try{s=localStorage.getItem("lang")}catch(e){}
+if(s&&s!==d.lang&&d.dataset.alt)location.replace(d.dataset.alt+location.search+location.hash)})()</script>
 <meta property="og:title" content="New Ark">
-<meta property="og:description" content="Simple mobile apps for everyday life. Makers of 일용할말씀, 하루한줄 (Haru Hanjul) and becom.">
+<meta property="og:description" content="뉴아크는 서울에 있는 소프트웨어 회사예요. 성경 말씀 앱 일용할말씀, 육아영어 앱 하루한줄, 습관 기록 앱 becom을 만들어요.">
 <meta property="og:url" content="https://newarklabs.io/">
 <meta property="og:type" content="website">
-<style>
-@font-face{font-family:Rajdhani;font-weight:400;font-display:swap;src:url(fonts/rajdhani-latin-400.woff2) format("woff2")}
-@font-face{font-family:Rajdhani;font-weight:600;font-display:swap;src:url(fonts/rajdhani-latin-600.woff2) format("woff2")}
-@font-face{font-family:Pretendard;font-weight:400;font-display:swap;src:url(fonts/pretendard-Regular.woff2) format("woff2")}
-@font-face{font-family:Pretendard;font-weight:600;font-display:swap;src:url(fonts/pretendard-SemiBold.woff2) format("woff2")}
-@font-face{font-family:"Playfair Display";font-weight:600;font-display:swap;src:url(fonts/playfair-display-latin-600.woff2) format("woff2")}
-:root{--bg:#fdf9f5;--fg:#0c0a08;--mu:#6b645c;--cd:#fff;--ln:#ebe4da}
-@media(prefers-color-scheme:dark){:root{--bg:#0c0a08;--fg:#fdf9f5;--mu:#a39b90;--cd:#161411;--ln:#2a2621}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
-main{max-width:760px;margin:0 auto;padding:72px 20px 40px}
-h1{font:600 clamp(2.4rem,7vw,3.6rem)/1.1 "Playfair Display",Georgia,serif;margin:0 0 16px;letter-spacing:-.01em}
-.lead{font-size:1.15rem;color:var(--mu);max-width:34em;margin:0}
-h2{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin:64px 0 16px}
-.app{display:flex;gap:18px;align-items:flex-start;background:var(--cd);border:1px solid var(--ln);border-radius:20px;padding:22px;margin-bottom:16px}
-.app img{width:72px;height:72px;border-radius:16px;flex:none}
-.app h3{margin:0;font-size:1.5rem;line-height:1.2}
-.app p{margin:8px 0 12px}
-.badge{display:inline-block;font-size:.78rem;font-weight:600;padding:2px 10px;border-radius:99px;margin-bottom:8px}
-.links a{display:inline-block;margin-right:16px;font-weight:600;text-decoration:none}
-.links a:hover{text-decoration:underline}
-.becom h3{font-family:Rajdhani,sans-serif;font-weight:600;font-size:1.8rem;letter-spacing:.02em}
-.becom p,.becom .links{font-family:Rajdhani,sans-serif;font-weight:400;font-size:1.1rem}
-.becom .badge{background:#f07c2d22;color:#d9640f}
-.becom a{color:#d9640f}
-.haru{font-family:Pretendard,-apple-system,sans-serif}
-.haru h3{font-weight:600}
-.haru .badge{background:#e8394422;color:#d02b37}
-.haru a{color:#d02b37}
-@media(prefers-color-scheme:dark){.becom a,.becom .badge{color:#f59a55}.haru a,.haru .badge{color:#ff7a82}}
-.holy h3{font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
-.holy .badge{background:#7d560022;color:#7d5600}
-.holy a{color:#7d5600}
-@media(prefers-color-scheme:dark){.holy a,.holy .badge{color:#e0b559}}
-.reads{margin-top:10px;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:.95rem;word-break:keep-all}
-.reads a{display:block;padding:3px 0}
-.ko{margin:14px 0 0;color:var(--mu);word-break:keep-all}
-a.mail{color:inherit}
-footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--ln);font-size:.9rem;color:var(--mu)}
-@media(max-width:480px){.app{flex-direction:column}}
-</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://newarklabs.io/#org", "name": "New Ark", "alternateName": "뉴아크", "url": "https://newarklabs.io/", "email": "support@newarklabs.io", "description": "A software company in Seoul that makes 일용할말씀, 하루한줄 and becom.", "address": {"@type": "PostalAddress", "addressLocality": "Seoul", "addressCountry": "KR"}}, {"@type": "WebSite", "name": "New Ark", "url": "https://newarklabs.io/", "publisher": {"@id": "https://newarklabs.io/#org"}}]}</script>
+<link rel="stylesheet" href="/assets/home.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://newarklabs.io/#org", "name": "New Ark", "alternateName": "뉴아크", "url": "https://newarklabs.io/", "email": "support@newarklabs.io", "description": "New Ark is a software company based in Seoul. We make 일용할말씀, a Bible verse app, Haru Hanjul, a daily English phrase app for parents, and becom, a habit tracker.", "address": {"@type": "PostalAddress", "addressLocality": "Seoul", "addressCountry": "KR"}}, {"@type": "WebSite", "name": "New Ark", "url": "https://newarklabs.io/", "inLanguage": ["ko", "en"], "publisher": {"@id": "https://newarklabs.io/#org"}}]}</script>
 </head>
 <body>
 <main>
+<div class="bar"><div class="lang" role="group" aria-label="언어"><a href="/" lang="ko" hreflang="ko" aria-current="true">한국어</a><a href="/en/" lang="en" hreflang="en">English</a></div></div>
 <h1>New Ark</h1>
-<p class="lead">We're a software company in Seoul, building simple mobile apps that fit into everyday life.</p>
-<p class="ko" lang="ko">뉴아크(New Ark)는 서울에 있는 소프트웨어 회사입니다. 성경 말씀 앱 일용할말씀, 육아영어 앱 하루한줄, 습관 기록 앱 becom을 만듭니다.</p>
+<p class="lead">뉴아크는 서울에 있는 소프트웨어 회사예요. 일상에 잘 맞는 간단한 모바일 앱을 만들어요.</p>
 
-<h2>Our apps</h2>
+<h2>만든 앱</h2>
 
 <article class="app holy">
-<img src="assets/holy-icon.png" alt="일용할말씀 app icon" width="72" height="72">
+<img src="/assets/holy-icon.png" alt="" width="72" height="72">
 <div>
-<span class="badge">On iPhone and Android</span>
-<h3 lang="ko">일용할말씀</h3>
-<p>A Korean Bible app that shows one verse at a time. Swipe through verses chosen for comfort, strength, gratitude and peace, and open the surrounding verses whenever you want more context.</p>
-<div class="links"><a href="/holy/">Learn more</a><a href="https://apps.apple.com/kr/app/id6839673506">App Store</a><a href="https://play.google.com/store/apps/details?id=app.newark.holy">Google Play</a></div>
-<div class="reads" lang="ko"><!-- articles:holy --><a href="/holy/bible-verses-for-anxiety/">불안할 때 읽는 성경 말씀 7구절</a><a href="/holy/bible-verses-for-sleep/">잠 못 드는 밤에 읽는 성경 말씀 7구절</a><a href="/holy/bible-verses-when-tired/">지치고 힘들 때 읽는 성경 말씀 7구절</a><!-- /articles --></div>
+<span class="badge">아이폰·안드로이드</span>
+<h3>일용할말씀</h3>
+<p>성경 구절을 한 장씩 넘기며 읽는 말씀 앱이에요. 위로, 힘, 감사, 평안을 주제로 고른 말씀이 나오고, 앞뒤 문맥도 함께 볼 수 있어요.</p>
+<div class="links"><a href="/holy/">자세히 보기</a><a href="https://apps.apple.com/kr/app/id6839673506">App Store</a><a href="https://play.google.com/store/apps/details?id=app.newark.holy">Google Play</a></div>
+<div class="reads"><a href="/holy/bible-verses-for-anxiety/">불안할 때 읽는 성경 말씀 7구절</a><a href="/holy/bible-verses-for-sleep/">잠 못 드는 밤에 읽는 성경 말씀 7구절</a><a href="/holy/bible-verses-when-tired/">지치고 힘들 때 읽는 성경 말씀 7구절</a></div>
 </div>
 </article>
 
 <article class="app haru">
-<img src="assets/haru-icon.png" alt="하루한줄 (Haru Hanjul) app icon" width="72" height="72">
+<img src="/assets/haru-icon.png" alt="" width="72" height="72">
 <div>
-<span class="badge">On iPhone and Android</span>
-<h3>하루한줄 <span style="font-weight:400">(Haru Hanjul)</span></h3>
-<p>One short English phrase a day for parents of children ages 2 to 6. Pick up a simple line to use at home, one moment at a time. Available in South Korea.</p>
-<div class="links"><a href="/haru/">Learn more</a><a href="https://apps.apple.com/kr/app/id6839658257">App Store</a><a href="https://play.google.com/store/apps/details?id=com.newark.haruenglish">Google Play</a></div>
-<div class="reads" lang="ko"><!-- articles:haru --><a href="/haru/daily-routine-english/">아침부터 잠자리까지, 하루 일과 육아영어 10문장</a><a href="/haru/english-for-feelings/">아이가 울 때, 속상할 때 쓰는 영어 표현 5가지</a><a href="/haru/english-for-praise/">아이를 칭찬할 때 쓰는 영어 표현 5가지</a><!-- /articles --></div>
+<span class="badge">아이폰·안드로이드</span>
+<h3>하루한줄</h3>
+<p>만 2~6세 아이를 둔 부모님이 아이에게 바로 건네는 영어를 하루 한 줄씩 배우는 앱이에요.</p>
+<div class="links"><a href="/haru/">자세히 보기</a><a href="https://apps.apple.com/kr/app/id6839658257">App Store</a><a href="https://play.google.com/store/apps/details?id=com.newark.haruenglish">Google Play</a></div>
+<div class="reads"><a href="/haru/daily-routine-english/">아침부터 잠자리까지, 하루 일과 육아영어 10문장</a><a href="/haru/english-for-feelings/">아이가 울 때, 속상할 때 쓰는 영어 표현 5가지</a><a href="/haru/english-for-praise/">아이를 칭찬할 때 쓰는 영어 표현 5가지</a></div>
 </div>
 </article>
 
 <article class="app becom">
-<img src="assets/becom-icon.png" alt="becom app icon" width="72" height="72">
+<img src="/assets/becom-icon.png" alt="" width="72" height="72">
 <div>
-<span class="badge">On iPhone and Android</span>
+<span class="badge">아이폰·안드로이드</span>
 <h3>becom</h3>
-<p>A habit tracker that shows who else is showing up, with a daily Top 10 to keep you going. Build routines, protect your streak, and see where you stand today.</p>
-<div class="links"><a href="/becom/">Learn more</a><a href="https://apps.apple.com/us/app/id6844493438">App Store</a><a href="https://play.google.com/store/apps/details?id=com.newark.becom">Google Play</a></div>
+<p>함께 해내는 사람들이 보이는 습관 기록 앱이에요. 루틴을 만들어 연속 기록을 쌓고, 오늘의 Top 10에서 순위를 확인해요. 앱 화면은 영어예요.</p>
+<div class="links"><a href="/becom/">자세히 보기</a><a href="https://apps.apple.com/app/id6844493438">App Store</a><a href="https://play.google.com/store/apps/details?id=com.newark.becom">Google Play</a></div>
+
 </div>
 </article>
 
-<h2>Contact</h2>
-<p>Questions, feedback, or press inquiries? Email us at <a class="mail" href="mailto:support@newarklabs.io">support@newarklabs.io</a>.</p>
+<h2>문의</h2>
+<p>궁금한 점이나 의견이 있으면 <a class="mail" href="mailto:support@newarklabs.io">support@newarklabs.io</a>로 보내 주세요.</p>
 
-<footer>© 2026 New Ark. Seoul, South Korea. All rights reserved.</footer>
+<footer>© 2026 New Ark. 서울, 대한민국.</footer>
 </main>
+<script>document.querySelectorAll(".lang a").forEach(function(a){if(location.search)a.href+=location.search;
+a.addEventListener("click",function(){try{localStorage.setItem("lang",a.lang)}catch(e){}})})</script>
 </body>
 </html>
