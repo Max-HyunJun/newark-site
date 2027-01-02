@@ -115,8 +115,10 @@ LANG_CSS = """.lang{display:inline-flex;margin-left:auto;padding:3px;border:1px 
 .lang a:hover{text-decoration:none;color:var(--fg)}
 .lang a[aria-current]{background:var(--fg);color:var(--bg);font-weight:600}
 """
-# 고른 언어를 기억해 두었다가 다음에 다른 언어 주소로 들어오면 옮겨 준다. 고른 적이 없으면 그대로 둔다.
+# 고른 언어를 기억해 두었다가 다음에 다른 언어 주소로 들어오면 옮겨 준다. 고른 적이 없으면 휴대폰(브라우저) 언어를 보고,
+# 한국어가 아니면 영어로 연다. 검색 로봇은 옮기지 않는다(로봇은 영어로 표시되어 한국어 페이지를 못 읽게 된다).
 LANG_JS = """(function(){var d=document.documentElement,s;try{s=localStorage.getItem("lang")}catch(e){}
+if(!s&&d.lang==="ko"&&!/^ko/i.test(navigator.language||"ko")&&!/bot|crawl|spider/i.test(navigator.userAgent))s="en";
 if(s&&s!==d.lang&&d.dataset.alt)location.replace(d.dataset.alt+location.search+location.hash)})()"""
 LANG_CLICK = """document.querySelectorAll(".lang a").forEach(function(a){if(location.search)a.href+=location.search;
 a.addEventListener("click",function(){try{localStorage.setItem("lang",a.lang)}catch(e){}})})"""
